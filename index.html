@@ -5,29 +5,38 @@
   </head>
   <body>
     <script>
-      for(let i = 0;i<3000;i++){
+      for(let i = 0;i<1000;i++){
         let a = document.createElement('input');
         a.setAttribute("type","Checkbox")
-        if(Math.random()<.05){
+        if(Math.random()<.01){
           a.setAttribute("checked","true")
         }
         document.body.appendChild(a)
       }
-      
+      setInterval(function(){
+        if(document.querySelectorAll("input[checked=true]")==null){
+          console.log("aaaa")
+          document.querySelectorAll("input[checked=false]").setAttribute("checked","true")
+        }
+      },100) 
     </script>
     <style>
       input{
         
-        transition-duration: .2s;
+        transition-duration: 0s;
         padding: 0px 0px 0px 0px;
         float:left;
         margin: 0px;
+        opacity:.1;
+        scale: 0;
       }
       input:checked{
         opacity: .5;
         transform: rotate(360deg);
         accent-color: black;
-        scale: 3;
+        scale: 10;
+  
+        
         
       }
       
